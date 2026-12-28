@@ -141,6 +141,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--p2);outline-offset:
 .search{position:relative;margin-top:12px}
 .search .i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut);width:18px;height:18px}
 .search input{display:block;width:100%;border:1px solid var(--line);background:var(--soft2);border-radius:13px;padding:11px 12px 11px 40px;font:inherit;font-size:16px;color:var(--tx);-webkit-appearance:none;appearance:none;min-height:46px}
+.rules{margin:0;padding-left:18px;font-size:13px;color:var(--tx);line-height:1.55}
+.rules li{margin:6px 0}
+.rules b{font-weight:600}
 /* wellness */
 .wc{padding:12px 14px;margin-top:10px}
 .wcardh{display:flex;align-items:center;gap:10px}
@@ -166,11 +169,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--p2);outline-offset:
 .vbar{width:7px;height:20px;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}
 .vbar i{position:absolute;left:0;right:0;bottom:0;background:var(--p2);border-radius:4px}
 .hw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.hw button{border:1px solid var(--line);background:var(--soft2);border-radius:16px;padding:10px;font:inherit;color:inherit;text-align:left;min-width:0}
+.hw button{border:1px solid var(--line);background:var(--soft2);border-radius:16px;padding:12px;font:inherit;color:inherit;text-align:left;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .hw button.on{border-color:var(--p2);background:var(--soft)}
-.hw b{display:block;font-size:17px;color:var(--p);margin-top:6px}
-.hw small{font-size:11.5px;color:var(--mut)}
-.hw .i{color:var(--p);width:18px;height:18px}
+.hw b{font-size:18px;color:var(--p)}
+.hw .i{color:var(--p);width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -197,9 +199,8 @@ wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15
 cart:'<circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.6 11.4a1 1 0 0 0 1 .6h9.6a1 1 0 0 0 1-.8L21 7H6"/>',
 heart:'<path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
 target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
-gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.730l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
 search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-leaf:'<path d="M5 21c0-9 6-15 16-16-1 10-7 16-16 16z"/><path d="M5 21 13 13"/>',
 drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
 bottle:'<path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3z"/>',
 dumbbell:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
@@ -217,7 +218,6 @@ tup:'<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
 tdown:'<path d="m3 7 6 6 4-4 8 8"/><path d="M14 17h7v-7"/>',
 edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'
 };
-I.gear=I.gear.replace('2.730l','2.73l');
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const closeBtn=()=>`<button type="button" class="iconbtn" data-a="close" aria-label="Fechar">${ic('x')}</button>`;
 
@@ -251,6 +251,7 @@ const COLORS=[['Rosa','#E64980'],['Rosa claro','#F7A8C2'],['Lilás','#9C6ADE'],[
 const CATS=['Alimentação','Mercado','Transporte','Casa','Beleza','Saúde','Lazer','Compras','Educação','Assinaturas','Outros'];
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const WK=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const colorPicker=cur=>`<div class="f">Cor<div class="chips">${COLORS.map(([n,c])=>`<label class="chip swatch"><input type="radio" name="color" value="${c}" ${cur===c?'checked':''} aria-label="${n}"><span style="background:${c}"></span></label>`).join('')}</div></div>`;
 
 /* ---------- Dados iniciais ---------- */
 function defWellness(){return{goals:{water:4,waterUnit:'garrafas',train:5,food:5},log:{}}}
@@ -307,13 +308,13 @@ function occurs(e,ds){
 function eventsOn(ds){
   const out=[];
   S.events.forEach(e=>{if(occurs(e,ds))out.push({kind:'ev',id:e.id,title:e.title,start:e.start,end:e.end,color:e.color||COLORS[0][1],rec:e.repeat!=='none'})});
-  S.studies.forEach(s=>{if(s.date===ds)out.push({kind:'st',id:s.id,title:(s.type==='prova'?'Prova':'Entrega')+' · '+s.subject+(s.title?' · '+s.title:''),start:s.time||'',done:s.done})});
+  S.studies.forEach(s=>{if(s.date===ds)out.push({kind:'st',id:s.id,title:(s.type==='prova'?'Prova':'Entrega')+' · '+s.subject+(s.title?' · '+s.title:''),start:s.time||'',done:s.done,color:s.color||'#D6336C'})});
   return out.sort((a,b)=>(a.start||'99').localeCompare(b.start||'99'));
 }
 function rowAg(o,ds){
   const time=o.start?(o.end?`${o.start}<br><span class="tag2">${o.end}</span>`:o.start):'<span class="tag2">dia</span>';
   const st=o.kind==='st';
-  return `<button type="button" class="item" data-a="open" data-kind="${o.kind}" data-id="${o.id}" data-ds="${ds}"><span class="t">${time}</span><span class="bar" style="background:${st?'var(--p)':esc(o.color)}"></span><span class="grow ${o.done?'done-t':''}">${esc(o.title)}</span>${st?'<span class="pill">Estudos</span>':''}</button>`;
+  return `<button type="button" class="item" data-a="open" data-kind="${o.kind}" data-id="${o.id}" data-ds="${ds}"><span class="t">${time}</span><span class="bar" style="background:${esc(o.color)}"></span><span class="grow ${o.done?'done-t':''}">${esc(o.title)}</span>${st?'<span class="pill">Estudos</span>':''}</button>`;
 }
 
 /* ---------- Wellness: cálculos ---------- */
@@ -343,11 +344,11 @@ const seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button type="b
 
 /* ---------- Início ---------- */
 function homeWell(){
-  const G=S.wellness.goals,w=waterToday(),t=weekCount('train'),f=weekCount('food'),td=today(),tOn=!!wl(td).train,fOn=!!wl(td).food;
+  const G=S.wellness.goals,w=waterToday(),t=weekCount('train'),f=weekCount('food'),td=today(),wOn=w>=G.water,tOn=!!wl(td).train,fOn=!!wl(td).food;
   return `<h3>Wellness <button type="button" class="link" data-a="mod" data-mod="well">abrir</button></h3>
-  <div class="hw"><button type="button" data-a="w-water" data-n="1" aria-label="Adicionar 1 ${esc(G.waterUnit)} de água">${ic('drop')}<b>${w}/${G.water}</b><small>água hoje · toque +1</small></button>
-  <button type="button" class="${tOn?'on':''}" data-a="w-day" data-k="train" data-d="${td}" aria-label="${tOn?'Desmarcar':'Marcar'} treino de hoje">${ic(tOn?'check':'dumbbell')}<b>${t}/${G.train}</b><small>${tOn?'treinou hoje':'treinos · toque p/ marcar'}</small></button>
-  <button type="button" class="${fOn?'on':''}" data-a="w-day" data-k="food" data-d="${td}" aria-label="${fOn?'Desmarcar':'Marcar'} comer bem hoje">${ic(fOn?'check':'apple')}<b>${f}/${G.food}</b><small>${fOn?'comeu bem hoje':'comer bem · toque p/ marcar'}</small></button></div>`;
+  <div class="hw"><button type="button" class="${wOn?'on':''}" data-a="w-water" data-n="1" aria-label="Água: ${w} de ${G.water}. Somar 1">${ic(wOn?'check':'drop')}<b>${w}/${G.water}</b></button>
+  <button type="button" class="${tOn?'on':''}" data-a="w-day" data-k="train" data-d="${td}" aria-label="Treinos: ${t} de ${G.train}. ${tOn?'Desmarcar':'Marcar'} hoje">${ic(tOn?'check':'dumbbell')}<b>${t}/${G.train}</b></button>
+  <button type="button" class="${fOn?'on':''}" data-a="w-day" data-k="food" data-d="${td}" aria-label="Comer bem: ${f} de ${G.food}. ${fOn?'Desmarcar':'Marcar'} hoje">${ic(fOn?'check':'apple')}<b>${f}/${G.food}</b></button></div>`;
 }
 function vHome(){
   const t=today(),evs=eventsOn(t);
@@ -387,8 +388,7 @@ function vWell(){
   <div class="wk" aria-hidden="true">${wk}</div></div>
   ${wWeekCard('train','dumbbell','Treinos','treinos')}
   ${wWeekCard('food','apple','Comer bem','dias')}
-  <p class="note">A semana vai de segunda a domingo e zera toda segunda. Esqueceu de marcar? Toque no dia. A água zera todo dia.</p>
-  <button type="button" class="link" data-a="w-edit" style="display:flex;align-items:center;gap:6px;margin:4px 2px">${ic('edit')} Editar metas</button>`;
+  <button type="button" class="link" data-a="w-edit" style="display:flex;align-items:center;gap:6px;margin:16px 2px 4px">${ic('edit')} Editar metas</button>`;
 }
 function wForm(){
   const G=S.wellness.goals;
@@ -396,7 +396,6 @@ function wForm(){
   <div class="two"><label class="f">Água por dia<input name="water" inputmode="numeric" value="${G.water}"></label><label class="f">Unidade<input name="waterUnit" value="${esc(G.waterUnit)}" placeholder="garrafas, copos..."></label></div>
   <label class="f">Treinos por semana (1 a 7)<input name="train" inputmode="numeric" value="${G.train}"></label>
   <label class="f">Dias comendo bem por semana (1 a 7)<input name="food" inputmode="numeric" value="${G.food}"></label>
-  <p class="note">Mudar a meta não apaga o que você já registrou.</p>
   <div class="actions"><button class="btn">Salvar</button></div></form>`;
 }
 
@@ -413,11 +412,10 @@ function vAgenda(){
   }else{
     const m=ui.month,start=addDays(m+'-01',-parse(m+'-01').getDay());
     const cells=Array.from({length:42},(_,i)=>{const s=addDays(start,i);const evs=eventsOn(s).sort((a,b)=>(b.kind==='st')-(a.kind==='st'));
-      const dots=evs.slice(0,3).map(o=>`<i style="background:${o.kind==='st'?'var(--p)':esc(o.color)}"></i>`).join('');
+      const dots=evs.slice(0,3).map(o=>`<i style="background:${esc(o.color)}"></i>`).join('');
       return `<button type="button" class="mday ${s.slice(0,7)!==m?'out':''} ${s===today()?'today':''} ${s===ui.day?'on':''}" data-a="mday" data-d="${s}" aria-label="${fmtLong(s)}">${parse(s).getDate()}<span class="dots">${dots}</span></button>`}).join('');
     body=`<div class="row" style="margin-top:10px"><button type="button" class="iconbtn" data-a="mon" data-n="-1" aria-label="Mês anterior">${ic('l')}</button><b>${monthLabel(m)}</b><button type="button" class="iconbtn" data-a="mon" data-n="1" aria-label="Próximo mês">${ic('r')}</button></div>
-    <div class="card pad" style="margin-top:12px;padding:10px"><div class="month">${WD.map(w=>`<div class="wd">${w[0]}</div>`).join('')}${cells}</div></div>
-    <p class="note">Toque em um dia para ver os horários. Os pontos rosa escuro são provas e entregas.</p>`;
+    <div class="card pad" style="margin-top:12px;padding:10px"><div class="month">${WD.map(w=>`<div class="wd">${w[0]}</div>`).join('')}${cells}</div></div>`;
   }
   return `<header class="top"><div><div class="muted">${monthLabel(ui.day.slice(0,7))}</div><h1>Agenda</h1></div></header>${seg('cal',ui.cal,[['dia','Dia'],['mes','Mês']])}${body}<button type="button" class="fab" data-a="new-ev" aria-label="Novo evento">${ic('plus')}</button>`;
 }
@@ -426,12 +424,12 @@ function evForm(e,ds){
   e=e||{title:'',date:ui.day,start:'',end:'',color:COLORS[0][1],repeat:'none',days:[],until:''};
   const days=e.days&&e.days.length?e.days:[parse(e.date).getDay()];
   return `<h2>${isNew?'Novo evento':'Editar evento'}${closeBtn()}</h2>
-  ${rec?`<p class="note" style="margin-top:-6px">Evento que se repete. Você abriu o dia ${fmtShort(ds)}.</p>`:''}
+  ${rec?`<p class="note" style="margin-top:-6px">Você abriu o dia ${fmtShort(ds)}.</p>`:''}
   <form data-form="ev">
   <label class="f">Título<input name="title" required value="${esc(e.title)}" placeholder="Ex.: Academia"></label>
   <label class="f">${rec?'Começa em':'Data'}<input type="date" name="date" required value="${e.date}"></label>
   <div class="two"><label class="f">Início<input type="time" name="start" value="${e.start||''}"></label><label class="f">Fim<input type="time" name="end" value="${e.end||''}"></label></div>
-  <div class="f">Cor<div class="chips">${COLORS.map(([n,c])=>`<label class="chip swatch"><input type="radio" name="color" value="${c}" ${e.color===c?'checked':''} aria-label="${n}"><span style="background:${c}"></span></label>`).join('')}</div></div>
+  ${colorPicker(e.color)}
   <label class="f">Repetir<select name="repeat">${[['none','Não repete'],['daily','Todo dia'],['weekly','Toda semana'],['monthly','Todo mês']].map(([v,l])=>`<option value="${v}" ${e.repeat===v?'selected':''}>${l}</option>`).join('')}</select></label>
   <div class="f wdays" ${e.repeat==='weekly'?'':'hidden'}>Dias da semana<div class="chips">${WD.map((w,i)=>`<label class="chip"><input type="checkbox" name="days" value="${i}" ${days.includes(i)?'checked':''}><span>${w}</span></label>`).join('')}</div></div>
   <label class="f until" ${e.repeat==='none'?'hidden':''}>Repetir até (opcional)<input type="date" name="until" value="${e.until||''}"></label>
@@ -442,9 +440,11 @@ function evForm(e,ds){
 /* ---------- Estudos ---------- */
 function rowStudy(s){
   const late=!s.done&&daysUntil(s.date)<0;
+  const pill=s.done?(s.grade?`nota ${esc(s.grade)}`:'feito'):rel(s.date);
   return `<div class="item"><button type="button" class="chk ${s.done?'on':''}" data-a="st-toggle" data-id="${s.id}" aria-label="${s.done?'Desmarcar':'Marcar como feito'}">${ic('check')}</button>
+  <span class="bar" style="background:${esc(s.color||'#D6336C')}"></span>
   <button type="button" class="rb" data-a="open" data-kind="st" data-id="${s.id}" data-ds="${s.date}"><div class="${s.done?'done-t':''}" style="font-weight:600">${s.type==='prova'?'Prova':'Trabalho'} · ${esc(s.subject)}</div>${s.title?`<div class="muted">${esc(s.title)}</div>`:''}<div class="muted">${fmtShort(s.date)}${s.time?' · '+s.time:''}</div></button>
-  <span class="pill ${late?'late':''}">${s.done?'feito':rel(s.date)}</span></div>`;
+  <span class="pill ${late?'late':''} ${s.done&&s.grade?'ok':''}">${pill}</span></div>`;
 }
 function vStudies(){
   const subs=[...new Set(S.studies.map(s=>s.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
@@ -457,11 +457,10 @@ function vStudies(){
   ${seg('sttab',ui.stTab,[['prox','Próximas'],['feitas','Concluídas']])}
   ${subs.length?`<div class="fchips"><button type="button" class="fchip ${!ui.stSub?'on':''}" data-a="stsub" data-v="">Todas</button>${subs.map(s=>`<button type="button" class="fchip ${ui.stSub===s?'on':''}" data-a="stsub" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}
   <div class="card" style="margin-top:12px">${list.length?list.map(rowStudy).join(''):`<div class="empty">${ui.stTab==='prox'?'Nenhuma prova ou entrega pendente':'Nada concluído ainda'}</div>`}</div>
-  <p class="note">Tudo que você cadastrar aqui aparece automaticamente na Agenda, no dia da entrega. Se mudar a data aqui, a Agenda muda junto.</p>
   <button type="button" class="fab" data-a="new-st" aria-label="Nova prova ou trabalho">${ic('plus')}</button>`;
 }
 function stForm(s){
-  const isNew=!s;s=s||{type:'prova',subject:ui.stSub||'',title:'',date:ui.tab==='agenda'?ui.day:today(),time:'',notes:''};
+  const isNew=!s;s=s||{type:'prova',subject:ui.stSub||'',title:'',date:ui.tab==='agenda'?ui.day:today(),time:'',notes:'',grade:'',color:COLORS[0][1]};
   const subs=[...new Set(S.studies.map(x=>x.subject).filter(Boolean))];
   return `<h2>${isNew?'Nova prova ou trabalho':'Editar'}${closeBtn()}</h2><form data-form="st">
   <div class="f">Tipo<div class="chips">${[['prova','Prova'],['trabalho','Trabalho']].map(([v,l])=>`<label class="chip"><input type="radio" name="type" value="${v}" ${s.type===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
@@ -469,6 +468,8 @@ function stForm(s){
   <datalist id="subjlist">${subs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
   <label class="f">Descrição (opcional)<input name="title" value="${esc(s.title)}" placeholder="Ex.: P1, trabalho em dupla"></label>
   <div class="two"><label class="f">Data<input type="date" name="date" required value="${s.date}"></label><label class="f">Horário (opcional)<input type="time" name="time" value="${s.time||''}"></label></div>
+  ${colorPicker(s.color||'#D6336C')}
+  <label class="f">Nota (opcional)<input name="grade" inputmode="decimal" value="${esc(s.grade||'')}" placeholder="Ex.: 8,5"></label>
   <label class="f">Anotações (opcional)<textarea name="notes">${esc(s.notes)}</textarea></label>
   <div class="actions"><button class="btn">Salvar</button>${isNew?'':`<button type="button" class="btn ghost" data-a="st-toggle" data-id="${s.id}" data-close="1">${s.done?'Marcar como pendente':'Marcar como feito'}</button><button type="button" class="btn danger" data-a="st-del">Excluir</button>`}</div></form>`;
 }
@@ -540,7 +541,7 @@ function vFin(){
   const row=(k,e,sub)=>`<button type="button" class="item" data-a="edit-fin" data-k="${k}" data-id="${e.id}"><span class="grow"><div class="${k==='fix'&&e.active===false?'done-t':''}">${esc(e.name)}</div><div class="muted">${sub}</div></span><b style="font-weight:600">${money(e.value)}</b></button>`;
   let list;
   if(ui.finTab==='gastos')list=vars.length?vars.map(e=>row('exp',e,`${fmtDate(e.date)} · ${esc(e.cat)}`)).join(''):'<div class="empty">Nenhum gasto neste mês</div>';
-  else if(ui.finTab==='fixos')list=fxAll.length?fxAll.map(e=>row('fix',e,esc(e.cat)+(e.active===false?' · pausado':' · todo mês'))).join(''):'<div class="empty">Cadastre aluguel, academia, assinaturas...</div>';
+  else if(ui.finTab==='fixos')list=fxAll.length?fxAll.map(e=>row('fix',e,esc(e.cat)+(e.active===false?' · pausado':' · todo mês'))).join(''):'<div class="empty">Nenhum gasto fixo</div>';
   else list=inv.length?inv.map(e=>row('inv',e,fmtDate(e.date))).join(''):'<div class="empty">Nenhum aporte neste mês</div>';
   return modHead('Finanças','controle simples')+`
   <div class="row" style="margin-top:14px"><button type="button" class="iconbtn" data-a="finmon" data-n="-1" aria-label="Mês anterior">${ic('l')}</button><b>${monthLabel(m)}</b><button type="button" class="iconbtn" data-a="finmon" data-n="1" aria-label="Próximo mês">${ic('r')}</button></div>
@@ -560,7 +561,7 @@ function finForm(k,e){
   <div class="two"><label class="f">Valor (R$)<input name="value" inputmode="decimal" required value="${numStr(e.value)}" placeholder="0,00"></label>
   ${k==='fix'?'<div></div>':`<label class="f">Data<input type="date" name="date" required value="${e.date}"></label>`}</div>
   ${k==='inv'?'':`<label class="f">Categoria<select name="cat">${CATS.map(c=>`<option ${e.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>`}
-  ${k==='fix'?`<label class="chip" style="display:inline-block;margin-bottom:12px"><input type="checkbox" name="active" ${e.active!==false?'checked':''}><span>Ativo (conta todo mês)</span></label>`:''}
+  ${k==='fix'?`<label class="chip" style="display:inline-block;margin-bottom:12px"><input type="checkbox" name="active" ${e.active!==false?'checked':''}><span>Ativo</span></label>`:''}
   <div class="actions"><button class="btn">Salvar</button>${isNew?'':`<button type="button" class="btn danger" data-a="fin-del">Excluir</button>`}</div></form>`;
 }
 
@@ -568,18 +569,15 @@ function finForm(k,e){
 function vShop(){
   let body;
   if(ui.shopTab==='conferir'){
-    const pend=S.shopBase.filter(b=>!b.status).length;
-    body=`<p class="note">Confira o que tem em casa. O que você marcar como "Comprar" entra sozinho na lista.${pend?` Faltam conferir ${pend}.`:''}</p>
-    <div class="card">${S.shopBase.map(b=>`<div class="item"><span class="grow">${esc(b.name)}</span>${ui.shopEdit?`<button type="button" class="iconbtn sm" data-a="base-rm" data-id="${b.id}" aria-label="Remover ${esc(b.name)}">${ic('trash')}</button>`:`<div class="sbtns"><button type="button" class="sbtn ok ${b.status==='ok'?'on':''}" data-a="sb" data-id="${b.id}" data-s="ok">Tenho</button><button type="button" class="sbtn buy ${b.status==='buy'?'on':''}" data-a="sb" data-id="${b.id}" data-s="buy">Comprar</button></div>`}</div>`).join('')||'<div class="empty">Lista padrão vazia</div>'}</div>
+    body=`<div class="card" style="margin-top:12px">${S.shopBase.map(b=>`<div class="item"><span class="grow">${esc(b.name)}</span>${ui.shopEdit?`<button type="button" class="iconbtn sm" data-a="base-rm" data-id="${b.id}" aria-label="Remover ${esc(b.name)}">${ic('trash')}</button>`:`<div class="sbtns"><button type="button" class="sbtn ok ${b.status==='ok'?'on':''}" data-a="sb" data-id="${b.id}" data-s="ok">Tenho</button><button type="button" class="sbtn buy ${b.status==='buy'?'on':''}" data-a="sb" data-id="${b.id}" data-s="buy">Comprar</button></div>`}</div>`).join('')||'<div class="empty">Lista padrão vazia</div>'}</div>
     ${ui.shopEdit?`<form class="inline" data-form="base-add"><input name="name" placeholder="Novo item da lista padrão" autocomplete="off" aria-label="Novo item padrão"><button class="iconbtn" aria-label="Adicionar">${ic('plus')}</button></form>`:''}
     <div class="actions"><button type="button" class="btn" data-a="shoptab" data-v="lista">Ver lista de compras</button><button type="button" class="btn ghost" data-a="shop-edit">${ui.shopEdit?'Concluir edição':'Editar lista padrão'}</button></div>`;
   }else{
     const L=shopList(),got=L.filter(x=>x.bought).length;
     body=`<form class="inline" data-form="extra-add"><input name="name" placeholder="Adicionar item desta semana" autocomplete="off" aria-label="Item extra"><button class="iconbtn" aria-label="Adicionar">${ic('plus')}</button></form>
     ${L.length?`<div class="muted" style="margin:4px 2px 8px">${got} de ${L.length} no carrinho</div><div class="prog" style="margin-bottom:12px"><i style="width:${L.length?got/L.length*100:0}%"></i></div>`:''}
-    <div class="card">${L.length?L.map(x=>`<div class="item"><button type="button" class="chk ${x.bought?'on':''}" data-a="sbuy" data-src="${x.src}" data-id="${x.id}" aria-label="Marcar ${esc(x.name)}">${ic('check')}</button><span class="grow ${x.bought?'done-t':''}">${esc(x.name)}</span>${x.src==='extra'?`<button type="button" class="iconbtn sm" data-a="extra-rm" data-id="${x.id}" aria-label="Remover">${ic('x')}</button>`:''}</div>`).join(''):'<div class="empty">Lista vazia. Confira a casa ou adicione itens.</div>'}</div>
-    <div class="actions"><button type="button" class="btn ghost" data-a="newweek">Nova semana</button></div>
-    <p class="note">"Nova semana" limpa a conferência e os itens extras, mas mantém sua lista padrão.</p>`;
+    <div class="card">${L.length?L.map(x=>`<div class="item"><button type="button" class="chk ${x.bought?'on':''}" data-a="sbuy" data-src="${x.src}" data-id="${x.id}" aria-label="Marcar ${esc(x.name)}">${ic('check')}</button><span class="grow ${x.bought?'done-t':''}">${esc(x.name)}</span>${x.src==='extra'?`<button type="button" class="iconbtn sm" data-a="extra-rm" data-id="${x.id}" aria-label="Remover">${ic('x')}</button>`:''}</div>`).join(''):'<div class="empty">Lista vazia</div>'}</div>
+    <div class="actions"><button type="button" class="btn ghost" data-a="newweek">Nova semana</button></div>`;
   }
   return modHead('Compras','lista da semana')+seg('shoptab',ui.shopTab,[['conferir','Conferir casa'],['lista','Lista ('+shopList().filter(x=>!x.bought).length+')']])+body;
 }
@@ -603,7 +601,7 @@ function wishDetail(w){
   ${pi?`<div class="card pad"><div class="muted">Preço atual</div><div class="big">${money(pi.cur)}</div>
   ${pi.n>1?`<div class="${pi.d<0?'dn':pi.d>0?'upc':'muted'}" style="font-size:13.5px;margin-top:4px">${pi.d===0?'Igual ao primeiro preço':`${pi.d<0?'Caiu':'Subiu'} ${money(Math.abs(pi.d))} (${pctStr(pi.pct)}) desde o primeiro preço`}</div>`:''}
   ${pi.n>1&&pi.cur>pi.low?`<div class="muted" style="margin-top:4px">Menor preço anotado: ${money(pi.low)}</div>`:''}
-  ${pi.n>1&&pi.cur===pi.low&&pi.d<0?`<div class="dn" style="font-size:13px;margin-top:4px">Este é o menor preço que você já anotou</div>`:''}</div>`:''}
+  ${pi.n>1&&pi.cur===pi.low&&pi.d<0?`<div class="dn" style="font-size:13px;margin-top:4px">Menor preço já anotado</div>`:''}</div>`:''}
   <h3>Histórico de preços</h3>
   <div class="card">${(w.prices||[]).slice().reverse().map((p,ri)=>{const i=w.prices.length-1-ri;return `<div class="kv"><span>${fmtDate(p.date)}</span><span style="display:flex;align-items:center;gap:8px"><b style="font-weight:600">${money(p.value)}</b><button type="button" class="iconbtn sm" data-a="price-rm" data-i="${i}" aria-label="Remover preço">${ic('x')}</button></span></div>`}).join('')||'<div class="empty">Nenhum preço anotado</div>'}</div>
   <form class="inline" data-form="wish-price"><input name="value" inputmode="decimal" placeholder="Anotar preço de hoje (R$)" aria-label="Novo preço" autocomplete="off"><button class="iconbtn" aria-label="Anotar preço">${ic('plus')}</button></form>
@@ -634,7 +632,6 @@ function vGoals(){
   const a=S.goals.filter(g=>!goalDone(g)),b=S.goals.filter(goalDone);
   return modHead('Metas','o que eu quero conquistar')+`<div style="margin-top:14px">${a.length?a.map(goalCard).join(''):'<div class="card"><div class="empty">Nenhuma meta em andamento</div></div>'}</div>
   ${b.length?`<h3>Conquistadas</h3>${b.map(goalCard).join('')}`:''}
-  <p class="note">Metas com número (ex.: ler 12 livros) mostram progresso. Metas sem número são só de marcar como concluída.</p>
   <button type="button" class="fab" data-a="new-goal" aria-label="Nova meta">${ic('plus')}</button>`;
 }
 function goalForm(g){
@@ -647,15 +644,24 @@ function goalForm(g){
 }
 
 /* ---------- Ajustes ---------- */
+const RULES=[
+  ['Agenda','Seus horários de trabalho são eventos que se repetem. Ao editar um evento repetido, você escolhe salvar só naquele dia ou em todos os dias. Para mudar a rotina, use "Salvar em todos os dias".'],
+  ['Estudos','Provas e trabalhos aparecem sozinhos na Agenda, no dia e na cor escolhidos. Mudou a data em Estudos, a Agenda muda junto. A nota pode ser colocada depois, abrindo o item na lista de concluídas.'],
+  ['Wellness','A água zera todo dia. Treinos e comer bem contam por semana (segunda a domingo) e zeram toda segunda. Para marcar um dia que esqueceu, toque nele na tela de Wellness. Mudar as metas não apaga o que já foi registrado.'],
+  ['Compras','Em "Conferir casa", o que estiver como "Comprar" entra sozinho na lista. "Nova semana" limpa a conferência e os itens extras, mas mantém a lista padrão.'],
+  ['Finanças','O total do mês soma os gastos fixos ativos e os gastos do mês. Investimentos aparecem separados e não entram no total de gastos.'],
+  ['Wishlist','A variação mostra a diferença entre o primeiro preço anotado e o atual.'],
+  ['Metas','Metas com número mostram progresso. Metas sem número são só de marcar como concluída.'],
+  ['Dados','Tudo fica salvo só neste iPhone. Faça backup de vez em quando e guarde o arquivo no iCloud Drive.']
+];
 function vSettings(){
   const lb=S.settings.lastBackup;
   return modHead('Ajustes','seus dados')+`
   <h3>Backup</h3><div class="card pad">
   <div class="kv"><span>Último backup</span><b style="font-weight:600">${lb?fmtDate(lb.slice(0,10)):'nunca'}</b></div>
-  <p class="note">Seus dados ficam guardados só neste iPhone. Faça um backup de vez em quando e salve o arquivo no iCloud Drive (app Arquivos). Se trocar de celular, é só restaurar.</p>
   <div class="actions"><button type="button" class="btn" data-a="export">${ic('down')} Fazer backup agora</button>
   <label class="btn ghost">${ic('up')} Restaurar backup<input type="file" accept="application/json,.json" data-import hidden></label></div></div>
-  <h3>Rotina de trabalho</h3><div class="card pad"><p class="note" style="margin:0">Seus horários de trabalho são eventos que se repetem na Agenda. Quando a rotina mudar, toque em um deles na Agenda e escolha "Salvar em todos os dias".</p></div>
+  <h3>Como funciona</h3><div class="card pad"><ul class="rules">${RULES.map(([t,d])=>`<li><b>${t}:</b> ${d}</li>`).join('')}</ul></div>
   <h3>Armazenamento</h3><div class="card pad"><div class="kv"><span>Proteção contra limpeza automática</span><b style="font-weight:600">${ui.persist===true?'ativa':ui.persist===false?'não garantida':'verificando'}</b></div></div>
   <div class="actions" style="margin-top:22px"><button type="button" class="btn danger" data-a="wipe">Apagar todos os dados</button></div>`;
 }
@@ -772,10 +778,10 @@ const F={
     done('Salvo');
   },
   st(fd){
-    const d={type:g(fd,'type')||'prova',subject:g(fd,'subject'),title:g(fd,'title'),date:g(fd,'date'),time:g(fd,'time'),notes:g(fd,'notes')};
+    const d={type:g(fd,'type')||'prova',subject:g(fd,'subject'),title:g(fd,'title'),date:g(fd,'date'),time:g(fd,'time'),notes:g(fd,'notes'),grade:g(fd,'grade'),color:g(fd,'color')||'#D6336C'};
     if(!d.subject||!d.date)return toast('Preencha disciplina e data');
     const c=ui.ctx;if(c&&c.id)Object.assign(find(S.studies,c.id),d);else S.studies.push({...d,id:uid(),done:false});
-    done('Salvo e já aparece na Agenda');
+    done('Salvo');
   },
   wgoals(fd){
     const G=S.wellness.goals;
@@ -835,7 +841,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- Início do app ---------- */
 (async()=>{
   try{await DB.open();S=await DB.get('state')}catch(e){DB.d=null;try{S=JSON.parse(localStorage.getItem('carol-state')||'null')}catch(_){S=null}}
-  const fresh=!S;S=migrate(S);persistNow();
+  S=migrate(S);persistNow();
   render();
   if(navigator.storage&&navigator.storage.persist){try{ui.persist=await navigator.storage.persisted()||await navigator.storage.persist()}catch(e){ui.persist=false}}
   if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
