@@ -142,25 +142,32 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--p2);outline-offset:
 .search .i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut);width:18px;height:18px}
 .search input{display:block;width:100%;border:1px solid var(--line);background:var(--soft2);border-radius:13px;padding:11px 12px 11px 40px;font:inherit;font-size:16px;color:var(--tx);-webkit-appearance:none;appearance:none;min-height:46px}
 /* wellness */
-.wcardh{display:flex;align-items:center;gap:12px}
+.wc{padding:12px 14px;margin-top:10px}
+.wcardh{display:flex;align-items:center;gap:10px}
+.wcardh .ic{width:34px;height:34px;border-radius:11px}
+.wcardh .ic .i{width:18px;height:18px}
 .wcardh .grow b{display:block;font-size:15px;font-weight:600}
-.bottles{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.sq{width:36px;height:36px;border-radius:11px;border:1.5px solid var(--p2);background:#fff;color:var(--p2);display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.sq .i{width:18px;height:18px;stroke-width:2.2}
+.sq.on{background:var(--p2);color:#fff}
+.sq.ghost{border-color:var(--line);color:var(--mut)}
+.sq:disabled{opacity:.35}
+.bottles{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}
 .bottle{color:#F3C1D2}.bottle.on{color:var(--p2)}
-.bottle .i{width:30px;height:30px}
-.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
-.wkd{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 0;font:inherit;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
-.wkd .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #F3C1D2;display:flex;align-items:center;justify-content:center;color:#fff}
-.wkd .dot .i{width:11px;height:11px;stroke-width:3}
+.bottle .i{width:22px;height:22px}
+.wc .prog{height:6px;margin-top:8px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.wkd{border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 0;font:inherit;font-size:10.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.wkd .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #F3C1D2;display:flex;align-items:center;justify-content:center;color:#fff}
+.wkd .dot .i{width:10px;height:10px;stroke-width:3}
 .wkd.on .dot{background:var(--p2);border-color:var(--p2)}
 .wkd.today{border-color:var(--p2);color:var(--p);font-weight:600}
 .wkd:disabled{opacity:.35}
-.vbar{width:9px;height:30px;border-radius:5px;background:var(--soft);position:relative;overflow:hidden}
-.vbar i{position:absolute;left:0;right:0;bottom:0;background:var(--p2);border-radius:5px}
-.wbtns{display:flex;gap:8px;margin-top:12px}
-.wbtns .btn{flex:1}
-.wbtns .iconbtn{width:48px;height:48px}
+.vbar{width:7px;height:20px;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}
+.vbar i{position:absolute;left:0;right:0;bottom:0;background:var(--p2);border-radius:4px}
 .hw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hw button{border:1px solid var(--line);background:var(--soft2);border-radius:16px;padding:10px;font:inherit;color:inherit;text-align:left;min-width:0}
+.hw button.on{border-color:var(--p2);background:var(--soft)}
 .hw b{display:block;font-size:17px;color:var(--p);margin-top:6px}
 .hw small{font-size:11.5px;color:var(--mut)}
 .hw .i{color:var(--p);width:18px;height:18px}
@@ -321,7 +328,7 @@ const goalDone=g=>g.target?(+g.current||0)>=g.target:!!g.done;
 function shopList(){return[...S.shopBase.filter(b=>b.status==='buy').map(b=>({...b,src:'base'})),...S.shopExtras.map(x=>({...x,src:'extra'}))]}
 function monthTotal(m){return sum(S.fixed.filter(f=>f.active!==false))+sum(S.expenses.filter(e=>e.date.slice(0,7)===m))}
 function modList(){const ns=S.studies.filter(s=>!s.done).length,nt=S.todos.filter(t=>!t.done).length,nw=S.wishes.filter(w=>!w.bought).length,ng=S.goals.filter(g=>!goalDone(g)).length,nl=shopList().filter(x=>!x.bought).length,G=S.wellness.goals;return[
-  ['well','Wellness','leaf',`${waterToday()}/${G.water} ${G.waterUnit} hoje`],
+  ['well','Wellness','dumbbell',`${waterToday()}/${G.water} ${G.waterUnit} hoje`],
   ['livros','Livros','book',plural(S.books.length,'lido','lidos')],
   ['estudos','Estudos','cap',plural(ns,'pendente','pendentes')],
   ['pend','Para marcar','list',plural(nt,'pendente','pendentes')],
@@ -336,11 +343,11 @@ const seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button type="b
 
 /* ---------- Início ---------- */
 function homeWell(){
-  const G=S.wellness.goals,w=waterToday(),t=weekCount('train'),f=weekCount('food');
+  const G=S.wellness.goals,w=waterToday(),t=weekCount('train'),f=weekCount('food'),td=today(),tOn=!!wl(td).train,fOn=!!wl(td).food;
   return `<h3>Wellness <button type="button" class="link" data-a="mod" data-mod="well">abrir</button></h3>
   <div class="hw"><button type="button" data-a="w-water" data-n="1" aria-label="Adicionar 1 ${esc(G.waterUnit)} de água">${ic('drop')}<b>${w}/${G.water}</b><small>água hoje · toque +1</small></button>
-  <button type="button" data-a="mod" data-mod="well">${ic('dumbbell')}<b>${t}/${G.train}</b><small>treinos na semana</small></button>
-  <button type="button" data-a="mod" data-mod="well">${ic('apple')}<b>${f}/${G.food}</b><small>comer bem</small></button></div>`;
+  <button type="button" class="${tOn?'on':''}" data-a="w-day" data-k="train" data-d="${td}" aria-label="${tOn?'Desmarcar':'Marcar'} treino de hoje">${ic(tOn?'check':'dumbbell')}<b>${t}/${G.train}</b><small>${tOn?'treinou hoje':'treinos · toque p/ marcar'}</small></button>
+  <button type="button" class="${fOn?'on':''}" data-a="w-day" data-k="food" data-d="${td}" aria-label="${fOn?'Desmarcar':'Marcar'} comer bem hoje">${ic(fOn?'check':'apple')}<b>${f}/${G.food}</b><small>${fOn?'comeu bem hoje':'comer bem · toque p/ marcar'}</small></button></div>`;
 }
 function vHome(){
   const t=today(),evs=eventsOn(t);
@@ -361,27 +368,27 @@ function weekToggle(k){
   const t=today();
   return `<div class="wk">${weekOf(t).map((d,i)=>{const on=!!wl(d)[k],fut=d>t;return `<button type="button" class="wkd ${on?'on':''} ${d===t?'today':''}" data-a="w-day" data-k="${k}" data-d="${d}" ${fut?'disabled':''} aria-label="${WK[i]} ${on?'feito':'não feito'}">${WK[i]}<span class="dot">${on?ic('check'):''}</span></button>`}).join('')}</div>`;
 }
-function wWeekCard(k,icon,title,label,btnOn,btnOff){
+function wWeekCard(k,icon,title,label){
   const G=S.wellness.goals,goal=G[k],n=weekCount(k),todayOn=!!wl(today())[k],pct=Math.min(100,n/goal*100);
-  return `<div class="card pad" style="margin-top:12px"><div class="wcardh"><span class="ic">${ic(icon)}</span><div class="grow"><b>${title}</b><div class="muted">${n} de ${goal} ${label} nesta semana</div></div>${n>=goal?'<span class="pill ok">meta batida</span>':''}</div>
+  return `<div class="card wc"><div class="wcardh"><span class="ic">${ic(icon)}</span><div class="grow"><b>${title}</b><div class="muted">${n} de ${goal} ${label} na semana${n>=goal?' · <span class="dn">meta batida</span>':''}</div></div>
+  <button type="button" class="sq ${todayOn?'on':''}" data-a="w-day" data-k="${k}" data-d="${today()}" aria-label="${todayOn?'Desmarcar hoje':'Marcar hoje'}">${ic('check')}</button></div>
   <div class="prog"><i style="width:${pct}%"></i></div>
-  <div class="wbtns"><button type="button" class="btn ${todayOn?'ghost':''}" data-a="w-day" data-k="${k}" data-d="${today()}">${todayOn?ic('check')+' '+btnOn:btnOff}</button></div>
   ${weekToggle(k)}</div>`;
 }
 function vWell(){
   const G=S.wellness.goals,w=waterToday(),t=today(),shown=Math.max(G.water,w);
   const bottles=Array.from({length:shown},(_,i)=>`<span class="bottle ${i<w?'on':''}">${ic('bottle',i<w?'fill':'')}</span>`).join('');
-  const wk=weekOf(t).map((d,i)=>{const n=+wl(d).water||0,p=Math.min(100,n/G.water*100);return `<div class="wkd ${d===t?'today':''}" style="border-color:${d===t?'var(--p2)':'var(--line)'}">${WK[i]}<span class="vbar"><i style="height:${p}%"></i></span><span>${d>t?'':n}</span></div>`}).join('');
+  const wk=weekOf(t).map((d,i)=>{const n=+wl(d).water||0,p=Math.min(100,n/G.water*100);return `<div class="wkd ${d===t?'today':''}">${WK[i]}<span class="vbar"><i style="height:${p}%"></i></span></div>`}).join('');
   return modHead('Wellness','pequenas metas, todo dia')+`
-  <div class="card pad" style="margin-top:14px"><div class="wcardh"><span class="ic">${ic('drop')}</span><div class="grow"><b>Água</b><div class="muted">${w} de ${G.water} ${esc(G.waterUnit)} hoje</div></div>${w>=G.water?'<span class="pill ok">meta batida</span>':''}</div>
+  <div class="card wc" style="margin-top:14px"><div class="wcardh"><span class="ic">${ic('drop')}</span><div class="grow"><b>Água</b><div class="muted">${w} de ${G.water} ${esc(G.waterUnit)} hoje${w>=G.water?' · <span class="dn">meta batida</span>':''}</div></div>
+  <button type="button" class="sq ghost" data-a="w-water" data-n="-1" aria-label="Desfazer" ${w?'':'disabled'}>${ic('minus')}</button><button type="button" class="sq on" data-a="w-water" data-n="1" aria-label="Bebi mais 1">${ic('plus')}</button></div>
   <div class="bottles" aria-hidden="true">${bottles}</div>
   <div class="prog"><i style="width:${Math.min(100,w/G.water*100)}%"></i></div>
-  <div class="wbtns"><button type="button" class="iconbtn" data-a="w-water" data-n="-1" aria-label="Desfazer" ${w?'':'disabled'}>${ic('minus')}</button><button type="button" class="btn" data-a="w-water" data-n="1">${ic('plus')} Bebi 1 ${esc(G.waterUnit.replace(/s$/,''))}</button></div>
-  <div class="wk" style="pointer-events:none">${wk}</div></div>
-  ${wWeekCard('train','dumbbell','Treinos','treinos','Treino de hoje registrado','Registrar treino de hoje')}
-  ${wWeekCard('food','apple','Comer bem','dias','Hoje comi bem','Marcar: hoje comi bem')}
-  <p class="note">A semana vai de segunda a domingo e zera sozinha toda segunda. Esqueceu de marcar? Toque no dia da semana para marcar ou desmarcar. A água zera todo dia.</p>
-  <div class="actions"><button type="button" class="btn ghost" data-a="w-edit">${ic('edit')} Editar metas</button></div>`;
+  <div class="wk" aria-hidden="true">${wk}</div></div>
+  ${wWeekCard('train','dumbbell','Treinos','treinos')}
+  ${wWeekCard('food','apple','Comer bem','dias')}
+  <p class="note">A semana vai de segunda a domingo e zera toda segunda. Esqueceu de marcar? Toque no dia. A água zera todo dia.</p>
+  <button type="button" class="link" data-a="w-edit" style="display:flex;align-items:center;gap:6px;margin:4px 2px">${ic('edit')} Editar metas</button>`;
 }
 function wForm(){
   const G=S.wellness.goals;
